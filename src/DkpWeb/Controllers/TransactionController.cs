@@ -83,7 +83,6 @@ namespace DkpWeb.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Admin")]
-        [ValidateAntiForgeryToken]
         public async Task<ActionResult> Delete(Guid id)
         {
             var trans = mData.Transaction.Where(t => t.Id == id).Single();
@@ -94,7 +93,6 @@ namespace DkpWeb.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<ActionResult> Add(NewTransactionModel model)
         {
             if (ModelState.IsValid)

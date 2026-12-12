@@ -37,7 +37,6 @@
 {
     using (Html.BeginForm("Delete", "Transaction", new { id = @Model.Id }, FormMethod.Post))
     {
-        @Html.AntiForgeryToken()
         <input id="submit" type="submit" value="Delete" class="btn btn-danger" />
     }
 }
